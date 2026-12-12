@@ -1,177 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kennedy Lamare</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kennedy Lamare</title>
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0a0a0a;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f5f5f5;
+    --muted: #8a8a8a;
+    --accent: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.02em;
+    min-height: 100vh;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 24px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+  }
 
-    body {
-      background: #000;
-      color: #fff;
-      font-family: 
-        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+  /* Logo mark */
+  .logo { opacity: 0; animation: fadeUp 0.9s ease 0.05s forwards; }
+  .logo svg { display: block; }
 
-    .container {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      max-width: 720px;
-      width: 100%;
-    }
+  /* Hero */
+  .kicker {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.15s forwards;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 7vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    text-align: center;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.25s forwards;
+  }
+  h1 .light { font-weight: 400; }
 
-    /* Logo icon */
-    .logo {
-      margin-bottom: 2rem;
-    }
-    .logo svg {
-      width: 48px;
-      height: 48px;
-      opacity: 0.85;
-    }
+  /* Tagline */
+  .tagline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #b5b5b5;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+  .tagline .dot { color: #4a4a4a; font-size: 0.8rem; }
 
-    /* Headline */
-    h1 {
-      font-size: clamp(2.4rem, 7vw, 5rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.8rem;
-    }
+  /* Social pills */
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.8s forwards;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 20px;
+    background: #161616;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, border-color 0.25s ease;
+  }
+  .pill:hover {
+    transform: translateY(-3px) scale(1.06);
+    background: #1f1f1f;
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+  .pill:hover .pill-icon { animation: wiggle 0.5s ease; }
+  .pill-icon { display: inline-flex; transition: transform 0.2s ease; }
 
-    /* Social links */
-    .socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      justify-content: center;
-      margin-bottom: 2.2rem;
-    }
+  /* Story */
+  .story {
+    max-width: 520px;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: #c9c9c9;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.5s forwards;
+  }
+  .story + .story { margin-top: -34px; }
+  .story-mid { animation-delay: 0.6s; }
+  .story-end { animation-delay: 0.7s; }
+  .story em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2em;
+  }
+  .story strong { color: var(--accent); }
 
-    .socials a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #1a1a1a;
-      border: 1px solid #2e2e2e;
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      transition: background 0.2s;
-    }
-    .socials a:hover { background: #2a2a2a; }
+  /* Newsletter card */
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.95s forwards;
+  }
+  .card-hero {
+    height: 180px;
+    background:
+      radial-gradient(120% 140% at 70% 10%, rgba(120, 140, 180, 0.45), transparent 60%),
+      radial-gradient(90% 110% at 20% 90%, rgba(40, 60, 90, 0.6), transparent 65%),
+      linear-gradient(160deg, #101820, #05070a);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+  .card-caption {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .card-body { padding: 28px 28px 32px; }
+  .eyebrow {
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .expect { list-style: none; }
+  .expect li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    padding: 13px 2px;
+    border-bottom: 1px solid var(--border);
+    color: #a8a8a8;
+  }
+  .expect li:last-child { border-bottom: none; }
+  .expect b { color: var(--text); font-weight: 700; }
 
-    .socials a svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .form { display: flex; gap: 10px; margin-top: 26px; }
+  .form input {
+    flex: 1;
+    background: #000;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+  .form input::placeholder { color: #555; }
+  .form input:focus { border-color: rgba(255, 255, 255, 0.35); }
+  .form button {
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 22px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .form button:hover { transform: scale(1.04); }
+  .form button:active { transform: scale(0.97); }
+  .form-note { margin-top: 12px; font-size: 0.8rem; color: var(--muted); text-align: center; display: none; }
 
-    /* Subtext */
-    .subtext {
-      font-size: 1.05rem;
-      color: #aaa;
-      line-height: 1.6;
-      max-width: 520px;
-      margin: 0 auto 2.2rem;
-    }
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: #555;
+    font-size: 0.85rem;
+  }
+  footer a { color: #888; text-decoration: none; transition: color 0.2s ease; }
+  footer a:hover { color: #fff; }
 
-    /* Email signup */
-    .signup {
-      display: flex;
-      gap: 0.5rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 3rem;
-    }
-
-    .signup input {
-      background: #1a1a1a;
-      border: 1px solid #2e2e2e;
-      color: #fff;
-      font-size: 1rem;
-      padding: 0.75rem 1.2rem;
-      border-radius: 10px;
-      outline: none;
-      width: 260px;
-      transition: border-color 0.2s;
-    }
-    .signup input::placeholder { color: #555; }
-    .signup input:focus { border-color: #555; }
-
-    .signup button {
-      background: #fff;
-      color: #000;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 0.75rem 1.4rem;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .signup button:hover { opacity: 0.85; }
-
-    /* Footer */
-    footer {
-      font-size: 0.8rem;
-      color: #444;
-    }
-  </style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    50% { transform: rotate(10deg); }
+    75% { transform: rotate(-6deg); }
+  }
+  @media (max-width: 480px) {
+    .form { flex-direction: column; }
+    main { gap: 44px; padding-top: 72px; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-
-    <!-- Logo -->
-    <div class="logo">
-      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 24 C8 14 14 8 24 8 C34 8 40 14 40 24" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M40 24 C40 34 34 40 24 40 C14 40 8 34 8 24" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M16 20 C16 20 20 28 24 24 C28 20 32 28 32 28" stroke="white" stroke-width="3" stroke-linecap="round" fill="none"/>
-      </svg>
-    </div>
-
-    <!-- Headline -->
-    <h1>I build cool companies<br>with cool people.</h1>
-
-    <!-- Social links -->
-    <div class="socials">
-      <a href="https://www.youtube.com/@kenzumax315" target="_blank" rel="noopener">
-        <!-- YouTube -->
-        <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
-        @kennedylamare
-      </a>
-      <a href="https://x.com/kenzumax_315" target="_blank" rel="noopener">
-        <!-- X/Twitter -->
-        <svg viewBox="0 0 24 24" fill="#1DA1F2"><path d="M22.46 5.98a8.7 8.7 0 0 1-2.5.68 4.36 4.36 0 0 0 1.91-2.4 8.7 8.7 0 0 1-2.76 1.05 4.35 4.35 0 0 0-7.41 3.97A12.34 12.34 0 0 1 2.64 4.8a4.35 4.35 0 0 0 1.35 5.8 4.32 4.32 0 0 1-1.97-.54v.05a4.35 4.35 0 0 0 3.49 4.26 4.37 4.37 0 0 1-1.96.07 4.35 4.35 0 0 0 4.06 3.02A8.72 8.72 0 0 1 1.64 19a12.32 12.32 0 0 0 6.68 1.96c8.01 0 12.4-6.64 12.4-12.4l-.01-.56a8.84 8.84 0 0 0 2.17-2.25l-.42.23z"/></svg>
-        @kennedylamare
-      </a>
-      <a href="https://www.instagram.com/kenzumax_315/" target="_blank" rel="noopener">
-        <!-- Instagram -->
-        <svg viewBox="0 0 24 24" fill="url(#ig)"><defs><linearGradient id="ig" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.3 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.3 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1.1 8.3 0 8.7 0 12c0 3.3 0 3.7.1 4.9.2 4.4 2.6 6.8 7 7C8.3 24 8.7 24 12 24c3.3 0 3.7 0 4.9-.1 4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 12 5.8zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
-        @kennedylamare_
-      </a>
-    </div>
-
-    <!-- Subtext -->
-    <p class="subtext">
-      You're one email sign-up away from tapping into my brain. I share all my learnings through writing and videos on YouTube.
-    </p>
-
-    <!-- Email signup -->
-    <div class="signup">
-      <form class="signup" action="https://formspree.io/f/xdavqvvn" method="POST">
-  <input type="email" name="email" placeholder="name@email.com" required />
-  <button type="submit">Sign up</button>
-</form>
-    </div>
-
-    <!-- Footer -->
-    <footer>© 2026 Kennedy Lamare</footer>
-
+<main>
+  <div class="logo" aria-hidden="true">
+    <svg width="64" height="32" viewBox="0 0 64 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M32 16 C 26 5, 8 5, 8 16 S 26 27, 32 16 S 54 5, 56 16" />
+      <path d="M56 16 C 54 27, 38 27, 32 16" />
+      <path d="M22 22 L 42 10" />
+    </svg>
   </div>
+
+  <p class="kicker">Hey, I'm Kennedy.</p>
+  <h1>I like building things<br />and seeing where they go.</h1>
+
+  <p class="tagline">
+    <span>Building</span><span class="dot">•</span>
+    <span>Business</span><span class="dot">•</span>
+    <span>Technology</span><span class="dot">•</span>
+    <span>Ideas</span>
+  </p>
+
+  <nav class="socials">
+    <a class="pill" href="https://www.youtube.com/@kenzumax315" target="_blank" rel="noopener">
+      <span class="pill-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></svg></span>
+      @kennedylamare
+    </a>
+    <a class="pill" href="https://x.com/kenzumax_315" target="_blank" rel="noopener">
+      <span class="pill-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1d9bf0"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L1.1 2h6.4l4.4 5.9zm-1.1 18h1.7L6.5 3.8H4.6z"/></svg></span>
+      @kennedylamare
+    </a>
+    <a class="pill" href="https://www.instagram.com/kenzumax_315/" target="_blank" rel="noopener">
+      <span class="pill-icon"><svg width="17" height="17" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset="0.4" stop-color="#d62976"/><stop offset="1" stop-color="#962fbf"/></linearGradient></defs><path fill="url(#ig)" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2a3.8 3.8 0 0 1-.9 1.4c-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2a7.8 7.8 0 1 0 0 15.6 7.8 7.8 0 0 0 0-15.6zm0 2.9a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm6.4-3.6a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/></svg></span>
+      @kenzumax_315
+    </a>
+  </nav>
+
+  <p class="story">
+    I started out curious about how things worked <em>businesses</em>,
+    <em>technology</em>, and all the little ideas that could become something bigger.
+  </p>
+  <p class="story story-mid">
+    Over time, I started experimenting, teaching myself new skills, and turning
+    those ideas into <em>projects</em>. Some worked, some didn't, and quite a few
+    taught me more than I expected.
+  </p>
+  <p class="story story-end">
+    I'm still learning, still <em>building</em>, and sharing the journey along the way.
+    There's a lot more to figure out  and honestly, <em>that's the fun part</em>.
+  </p>
+
+  <section class="card">
+    <div class="card-hero">
+      <span class="card-caption">Building in public, every single week.</span>
+    </div>
+    <div class="card-body">
+      <p class="eyebrow">WHAT TO EXPECT</p>
+      <ul class="expect">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9l5 3-5 3z" fill="#a8a8a8" stroke="none"/></svg><span><b>VIDEOS</b> _ THE DAY THEY'RE OUT</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><path d="M17 3l4 4L8 20l-5 1 1-5z"/></svg><span><b>ESSAYS</b> _ WINS, FAILS &amp; NUMBERS</span></li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7L22 6"/></svg><span><b>NO SPAM</b> _ ONE-CLICK UNSUBSCRIBE</span></li>
+      </ul>
+      <form class="form" onsubmit="return handleSignup(event)">
+        <input type="email" placeholder="name@email.com" required aria-label="Email address" />
+        <button type="submit">Sign up</button>
+      </form>
+      <p class="form-note" id="formNote">You're in. Welcome aboard 🚀</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Kennedy Lamare &nbsp;·&nbsp; <a href="#">Privacy</a></footer>
+
+<script>
+  function handleSignup(e) {
+    e.preventDefault();
+    document.getElementById('formNote').style.display = 'block';
+    e.target.reset();
+    return false;
+  }
+</script>
 </body>
+</html>
