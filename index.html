@@ -144,6 +144,12 @@
     opacity: 0;
     animation: fadeUp 0.9s ease 0.95s forwards;
   }
+  .card-body iframe {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  min-height: 80px;
+}
   .card-hero {
     height: 180px;
     background:
@@ -296,8 +302,7 @@
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a8a8a8" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7L22 6"/></svg><span><b>NO SPAM</b> _ ONE-CLICK UNSUBSCRIBE</span></li>
       </ul>
       <form class="form" onsubmit="return handleSignup(event)">
-        <input type="email" placeholder="name@email.com" required aria-label="Email address" />
-        <button type="submit">Sign up</button>
+        <iframe src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="60e66959-3497-473b-8661-e18fa9ebcf86" ...></iframe>
       </form>
       <p class="form-note" id="formNote">You're in. Welcome aboard 🚀</p>
     </div>
